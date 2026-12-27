@@ -1,4 +1,4 @@
 [[language]]
 name = "python"
-formatter = { command = "ruff", args = ["format", "-"] }
+formatter = { command = "bash", args = ["-c", "ruff check --fix - | ruff format -"] }
 auto-format = true
