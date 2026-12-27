@@ -1,6 +1,21 @@
 [editor]
 line-number = "relative"
 shell = ["fish", "-c"]
+scrolloff = 7
+cursorline = true
+completion-trigger-len = 1
+color-modes = true
+
+[editor.statusline]
+left = ["mode", "file-name", "file-modification-indicator", "version-control"]
+right = ["register", "position-percentage", "total-line-numbers", "diagnostics", "file-encoding", "file-type"]
+separator = "│"
+mode.normal = "NOR"
+mode.insert = "INS"
+mode.select = "SEL"
+diagnostics = ["warning", "error"]
+workspace-diagnostics = ["warning", "error"]
+
 
 [keys.normal]
 space.space = ["file_picker"]
