@@ -1,6 +1,7 @@
-theme = "darcula"
+theme = "ferra"
 
 [editor]
+evil = true
 line-number = "relative"
 shell = ["fish", "-c"]
 scrolloff = 7
@@ -21,6 +22,10 @@ diagnostics = ["warning", "error"]
 workspace-diagnostics = ["warning", "error"]
 
 
+[editor.indent-guides]
+render = true
+rainbow-option = "none"  # supports "normal", "dim", "none"
+
 [keys.normal]
 space.space = ["file_picker"]
 space.v = ":sh set -x TERM dumb; echo -n '%{buffer_name}' | fish_clipboard_copy"
@@ -33,14 +38,12 @@ space.g = ":sh git diff -U0 -- %{buffer_name} | awk -v l=%{cursor_line} '/^@@/ {
 L = ":buffer-next"
 H = ":buffer-previous"
 
-"@" = "repeat_last_motion" # similar to vi ;
-0 = "goto_line_start"
-"$" = "goto_line_end"
-"_" = "goto_first_nonwhitespace"
-G = "goto_file_end"
-C = ["extend_to_line_end", "yank_main_selection_to_clipboard", "delete_selection", "insert_mode"]
-D = ["extend_to_line_end", "yank_main_selection_to_clipboard", "delete_selection"]
-"*" = ["move_char_right", "move_prev_word_start", "move_next_word_end", "search_selection", "search_next"]
+"@" = "repeat_last_motion" # similar to vim ;
+
+# replace multi cursor from C to Y; make C behave like vim
+Y = "copy_selection_on_next_line"
+C = ["extend_to_line_end",  "change_selection"]
+D = ["extend_to_line_end",  "delete_selection"]
 
 [keys.select]
 "@" = "repeat_last_motion"
