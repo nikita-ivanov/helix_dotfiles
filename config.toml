@@ -1,15 +1,16 @@
 theme = "ferra"
 
 [editor]
-evil = true
 line-number = "relative"
 shell = ["fish", "-c"]
 scrolloff = 7
 cursorline = true
 completion-trigger-len = 1
 color-modes = true
-bufferline = "multiple"
+bufferline = "never"
 
+[editor.auto-save]
+focus-lost = true
 
 [editor.statusline]
 left = ["mode", "file-name", "file-modification-indicator", "version-control"]
@@ -28,6 +29,7 @@ rainbow-option = "none"  # supports "normal", "dim", "none"
 
 [keys.normal]
 space.space = ["file_picker"]
+space.1 = [":reload-all"]
 space.v = ":sh set -x TERM dumb; echo -n '%{buffer_name}' | fish_clipboard_copy"
 space.V = ":sh set -x TERM dumb; echo -n \"$(realpath '%{buffer_name}')\" | fish_clipboard_copy"
 
